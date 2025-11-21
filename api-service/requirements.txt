@@ -1,0 +1,15 @@
+Django==4.2.3
+djangorestframework==3.14.0
+psycopg2-binary==2.9.6
+redis==4.6.0
+celery==5.3.1
+gunicorn==21.2.0
+django-cors-headers==4.2.0
+python-decouple==3.8
+requests==2.31.0
+Pillow==10.0.0
+whitenoise==6.5.0
+dj-database-url==2.1.0
+django-filter==23.2
+python-multipart==0.0.6
+uvicorn==0.23.1

@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # 有问题的服务配置
+  broken-service:
+    image: "invalid-image-name"
+    ports:
+      - "invalid-port:8080"
+      - "3000:3000"
+    environment:
+      - MISSING_VALUE_ENV
+      - VALID_ENV=test
+    volumes:
+      - invalid-volume-syntax
+      - /valid/path:/app/data
+    # 缺少健康检查
+    # 使用root用户（安全问题）
+
+  # 另一个有问题的服务
+  another-broken:
+    build: ./nonexistent-directory
+    ports:
+      - "5000"
+    environment:
+      EMPTY_VALUE: ""
+      GOOD_VALUE: "working"
+    depends_on:
+      - nonexistent-service
